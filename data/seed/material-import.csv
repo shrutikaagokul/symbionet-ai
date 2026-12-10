@@ -1,0 +1,2 @@
+name,facility_id,category,quantity,unit,start_date,end_date,details
+Imported rice husk demonstration,1,rice_husk,5000,kg,2026-12-01,2026-12-31,"{""synthetic"": true, ""properties"": {""moisture"": 8}, ""price"": 450, ""contamination"": ""none"", ""verification_status"": ""simulated_reviewed""}"

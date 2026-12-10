@@ -1,0 +1,1650 @@
+{
+  "organisations": [
+    {
+      "name": "Kaveri Circular Rice Mill",
+      "sector": "Agriculture",
+      "roles": [
+        "generator"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Agriculture",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 1,
+      "created_at": "2026-12-10T08:35:50.567447"
+    },
+    {
+      "name": "Vaigai Fibre Works",
+      "sector": "Agriculture",
+      "roles": [
+        "generator"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Agriculture",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 2,
+      "created_at": "2026-12-10T08:35:50.568290"
+    },
+    {
+      "name": "Marudham Coconut Collective",
+      "sector": "Agriculture",
+      "roles": [
+        "generator"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Agriculture",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 3,
+      "created_at": "2026-12-10T08:35:50.568531"
+    },
+    {
+      "name": "Palar Resource Builders",
+      "sector": "Construction",
+      "roles": [
+        "generator"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Construction",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 4,
+      "created_at": "2026-12-10T08:35:50.568711"
+    },
+    {
+      "name": "Kurunji Steel Works",
+      "sector": "Manufacturing",
+      "roles": [
+        "generator"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Manufacturing",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 5,
+      "created_at": "2026-12-10T08:35:50.568873"
+    },
+    {
+      "name": "Thendral Ash Recovery",
+      "sector": "Manufacturing",
+      "roles": [
+        "generator"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Manufacturing",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 6,
+      "created_at": "2026-12-10T08:35:50.569027"
+    },
+    {
+      "name": "Nila Bioenergy",
+      "sector": "Agriculture",
+      "roles": [
+        "consumer"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Agriculture",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 7,
+      "created_at": "2026-12-10T08:35:50.569179"
+    },
+    {
+      "name": "Aram Construction Products",
+      "sector": "Construction",
+      "roles": [
+        "consumer"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Construction",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 8,
+      "created_at": "2026-12-10T08:35:50.569327"
+    },
+    {
+      "name": "Vetri Cement Lab",
+      "sector": "Manufacturing",
+      "roles": [
+        "consumer"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Manufacturing",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 9,
+      "created_at": "2026-12-10T08:35:50.569470"
+    },
+    {
+      "name": "Mullai Materials",
+      "sector": "Construction",
+      "roles": [
+        "consumer"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Construction",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 10,
+      "created_at": "2026-12-10T08:35:50.569610"
+    },
+    {
+      "name": "Porunai Eco Panels",
+      "sector": "Agriculture",
+      "roles": [
+        "consumer"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Agriculture",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 11,
+      "created_at": "2026-12-10T08:35:50.569752"
+    },
+    {
+      "name": "Semmai Infrastructure",
+      "sector": "Construction",
+      "roles": [
+        "consumer"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Construction",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 12,
+      "created_at": "2026-12-10T08:35:50.569894"
+    },
+    {
+      "name": "Aathi Biomass Hub",
+      "sector": "Agriculture",
+      "roles": [
+        "processor"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Agriculture",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 13,
+      "created_at": "2026-12-10T08:35:50.570036"
+    },
+    {
+      "name": "Pudhumai Aggregate Hub",
+      "sector": "Construction",
+      "roles": [
+        "processor"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Construction",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 14,
+      "created_at": "2026-12-10T08:35:50.570184"
+    },
+    {
+      "name": "Vaanam Slag Hub",
+      "sector": "Manufacturing",
+      "roles": [
+        "processor"
+      ],
+      "details": {
+        "synthetic": true,
+        "verification_status": "simulated",
+        "industry_type": "Manufacturing",
+        "country": "India",
+        "state": "Tamil Nadu"
+      },
+      "archived": false,
+      "id": 15,
+      "created_at": "2026-12-10T08:35:50.570330"
+    }
+  ],
+  "facilities": [
+    {
+      "organisation_id": 1,
+      "name": "Kaveri Circular Rice Mill \u00b7 Plant 1",
+      "latitude": 12.8,
+      "longitude": 79.8,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 1,
+      "created_at": "2026-12-10T08:35:50.568168"
+    },
+    {
+      "organisation_id": 2,
+      "name": "Vaigai Fibre Works \u00b7 Plant 1",
+      "latitude": 12.88,
+      "longitude": 79.8,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 2,
+      "created_at": "2026-12-10T08:35:50.568475"
+    },
+    {
+      "organisation_id": 3,
+      "name": "Marudham Coconut Collective \u00b7 Plant 1",
+      "latitude": 12.96,
+      "longitude": 79.8,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 3,
+      "created_at": "2026-12-10T08:35:50.568663"
+    },
+    {
+      "organisation_id": 4,
+      "name": "Palar Resource Builders \u00b7 Plant 1",
+      "latitude": 13.040000000000001,
+      "longitude": 79.8,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 4,
+      "created_at": "2026-12-10T08:35:50.568829"
+    },
+    {
+      "organisation_id": 5,
+      "name": "Kurunji Steel Works \u00b7 Plant 1",
+      "latitude": 13.120000000000001,
+      "longitude": 79.8,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 5,
+      "created_at": "2026-12-10T08:35:50.568984"
+    },
+    {
+      "organisation_id": 6,
+      "name": "Thendral Ash Recovery \u00b7 Plant 1",
+      "latitude": 12.8,
+      "longitude": 79.94,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 6,
+      "created_at": "2026-12-10T08:35:50.569138"
+    },
+    {
+      "organisation_id": 7,
+      "name": "Nila Bioenergy \u00b7 Plant 1",
+      "latitude": 12.88,
+      "longitude": 79.94,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 7,
+      "created_at": "2026-12-10T08:35:50.569287"
+    },
+    {
+      "organisation_id": 8,
+      "name": "Aram Construction Products \u00b7 Plant 1",
+      "latitude": 12.96,
+      "longitude": 79.94,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 8,
+      "created_at": "2026-12-10T08:35:50.569431"
+    },
+    {
+      "organisation_id": 9,
+      "name": "Vetri Cement Lab \u00b7 Plant 1",
+      "latitude": 13.040000000000001,
+      "longitude": 79.94,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 9,
+      "created_at": "2026-12-10T08:35:50.569571"
+    },
+    {
+      "organisation_id": 10,
+      "name": "Mullai Materials \u00b7 Plant 1",
+      "latitude": 13.120000000000001,
+      "longitude": 79.94,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 10,
+      "created_at": "2026-12-10T08:35:50.569713"
+    },
+    {
+      "organisation_id": 11,
+      "name": "Porunai Eco Panels \u00b7 Plant 1",
+      "latitude": 12.8,
+      "longitude": 80.08,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 11,
+      "created_at": "2026-12-10T08:35:50.569856"
+    },
+    {
+      "organisation_id": 12,
+      "name": "Semmai Infrastructure \u00b7 Plant 1",
+      "latitude": 12.88,
+      "longitude": 80.08,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 12,
+      "created_at": "2026-12-10T08:35:50.569996"
+    },
+    {
+      "organisation_id": 13,
+      "name": "Aathi Biomass Hub \u00b7 Plant 1",
+      "latitude": 12.96,
+      "longitude": 80.08,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 13,
+      "created_at": "2026-12-10T08:35:50.570142"
+    },
+    {
+      "organisation_id": 14,
+      "name": "Pudhumai Aggregate Hub \u00b7 Plant 1",
+      "latitude": 13.040000000000001,
+      "longitude": 80.08,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 14,
+      "created_at": "2026-12-10T08:35:50.570289"
+    },
+    {
+      "organisation_id": 15,
+      "name": "Vaanam Slag Hub \u00b7 Plant 1",
+      "latitude": 13.120000000000001,
+      "longitude": 80.08,
+      "details": {
+        "city": "Synthetic Tamil Nadu cluster",
+        "address": "Fictional facility; no real industrial affiliation",
+        "operating_status": "simulated active",
+        "synthetic": true
+      },
+      "archived": false,
+      "id": 15,
+      "created_at": "2026-12-10T08:35:50.570424"
+    }
+  ],
+  "materials": [
+    {
+      "facility_id": 1,
+      "name": "Rice husk \u00b7 500 t/month",
+      "category": "rice_husk",
+      "quantity": 500.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic rice husk batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 8.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "monthly",
+        "price": 450.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 1,
+      "created_at": "2026-12-10T08:35:50.729291"
+    },
+    {
+      "facility_id": 2,
+      "name": "Bagasse \u00b7 batch 02",
+      "category": "bagasse",
+      "quantity": 92.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic bagasse batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 9.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 485.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 2,
+      "created_at": "2026-12-10T08:35:50.729292"
+    },
+    {
+      "facility_id": 3,
+      "name": "Coconut Shell \u00b7 batch 03",
+      "category": "coconut_shell",
+      "quantity": 104.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic coconut shell batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 10.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 520.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 3,
+      "created_at": "2026-12-10T08:35:50.729293"
+    },
+    {
+      "facility_id": 4,
+      "name": "Concrete Debris \u00b7 batch 04",
+      "category": "concrete_debris",
+      "quantity": 116.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic concrete debris batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 11.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 555.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 4,
+      "created_at": "2026-12-10T08:35:50.729293"
+    },
+    {
+      "facility_id": 5,
+      "name": "Steel Slag \u00b7 batch 05",
+      "category": "steel_slag",
+      "quantity": 128.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic steel slag batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 12.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 590.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 5,
+      "created_at": "2026-12-10T08:35:50.729294"
+    },
+    {
+      "facility_id": 6,
+      "name": "Fly Ash \u00b7 batch 06",
+      "category": "fly_ash",
+      "quantity": 140.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic fly ash batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 8.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 625.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 6,
+      "created_at": "2026-12-10T08:35:50.729294"
+    },
+    {
+      "facility_id": 1,
+      "name": "Rice Husk \u00b7 batch 07",
+      "category": "rice_husk",
+      "quantity": 152.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic rice husk batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 9.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 660.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 7,
+      "created_at": "2026-12-10T08:35:50.729295"
+    },
+    {
+      "facility_id": 2,
+      "name": "Recycled Aggregate \u00b7 batch 08",
+      "category": "recycled_aggregate",
+      "quantity": 164.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic recycled aggregate batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 10.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 695.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 8,
+      "created_at": "2026-12-10T08:35:50.729295"
+    },
+    {
+      "facility_id": 3,
+      "name": "Rice Husk \u00b7 batch 09",
+      "category": "rice_husk",
+      "quantity": 176.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic rice husk batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 11.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 730.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 9,
+      "created_at": "2026-12-10T08:35:50.729296"
+    },
+    {
+      "facility_id": 4,
+      "name": "Bagasse \u00b7 batch 10",
+      "category": "bagasse",
+      "quantity": 188.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic bagasse batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 12.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 765.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 10,
+      "created_at": "2026-12-10T08:35:50.729297"
+    },
+    {
+      "facility_id": 5,
+      "name": "Coconut Shell \u00b7 batch 11",
+      "category": "coconut_shell",
+      "quantity": 200.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic coconut shell batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 8.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 800.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 11,
+      "created_at": "2026-12-10T08:35:50.729297"
+    },
+    {
+      "facility_id": 6,
+      "name": "Concrete Debris \u00b7 batch 12",
+      "category": "concrete_debris",
+      "quantity": 212.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic concrete debris batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 9.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 835.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 12,
+      "created_at": "2026-12-10T08:35:50.729298"
+    },
+    {
+      "facility_id": 1,
+      "name": "Steel Slag \u00b7 batch 13",
+      "category": "steel_slag",
+      "quantity": 224.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic steel slag batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 10.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 870.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 13,
+      "created_at": "2026-12-10T08:35:50.729298"
+    },
+    {
+      "facility_id": 2,
+      "name": "Fly Ash \u00b7 batch 14",
+      "category": "fly_ash",
+      "quantity": 236.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic fly ash batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 11.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 905.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 14,
+      "created_at": "2026-12-10T08:35:50.729299"
+    },
+    {
+      "facility_id": 3,
+      "name": "Rice Husk \u00b7 batch 15",
+      "category": "rice_husk",
+      "quantity": 248.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic rice husk batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 12.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 940.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 15,
+      "created_at": "2026-12-10T08:35:50.729299"
+    },
+    {
+      "facility_id": 4,
+      "name": "Recycled Aggregate \u00b7 batch 16",
+      "category": "recycled_aggregate",
+      "quantity": 260.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic recycled aggregate batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 8.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 975.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 16,
+      "created_at": "2026-12-10T08:35:50.729300"
+    },
+    {
+      "facility_id": 5,
+      "name": "Rice Husk \u00b7 batch 17",
+      "category": "rice_husk",
+      "quantity": 272.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic rice husk batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 9.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 1010.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 17,
+      "created_at": "2026-12-10T08:35:50.729301"
+    },
+    {
+      "facility_id": 6,
+      "name": "Bagasse \u00b7 batch 18",
+      "category": "bagasse",
+      "quantity": 284.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic bagasse batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 1045.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 18,
+      "created_at": "2026-12-10T08:35:50.729301"
+    },
+    {
+      "facility_id": 1,
+      "name": "Coconut Shell \u00b7 batch 19",
+      "category": "coconut_shell",
+      "quantity": 296.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic coconut shell batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 11.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 1080.0,
+        "disposal_cost": 200.0,
+        "contamination": "contaminated",
+        "hazardous": true,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 19,
+      "created_at": "2026-12-10T08:35:50.729302"
+    },
+    {
+      "facility_id": 2,
+      "name": "Concrete Debris \u00b7 batch 20",
+      "category": "concrete_debris",
+      "quantity": 308.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "description": "Synthetic concrete debris batch for December 2026. All properties are invented demonstration inputs.",
+        "properties": {
+          "moisture": 12.0,
+          "purity": 96.0,
+          "silica": 65.0
+        },
+        "synthetic": true,
+        "frequency": "one-time",
+        "price": 1115.0,
+        "disposal_cost": 200.0,
+        "contamination": "none",
+        "hazardous": false,
+        "verification_status": "simulated_reviewed",
+        "physical_form": "solid",
+        "quality": "demo",
+        "processing_status": "unprocessed",
+        "storage": "Dry covered storage; illustrative only"
+      },
+      "archived": false,
+      "id": 20,
+      "created_at": "2026-12-10T08:35:50.729302"
+    }
+  ],
+  "demands": [
+    {
+      "facility_id": 7,
+      "name": "Rice Husk requirement 01",
+      "category": "rice_husk",
+      "quantity": 200.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "biomass energy",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [
+          "bagasse",
+          "coconut_shell"
+        ],
+        "virgin_cost": 2200.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 1,
+      "created_at": "2026-12-10T08:35:50.725873"
+    },
+    {
+      "facility_id": 8,
+      "name": "Bagasse requirement 02",
+      "category": "bagasse",
+      "quantity": 225.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "biomass energy",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 2300.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 2,
+      "created_at": "2026-12-10T08:35:50.725880"
+    },
+    {
+      "facility_id": 9,
+      "name": "Coconut Shell requirement 03",
+      "category": "coconut_shell",
+      "quantity": 250.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "biomass energy",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 2400.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 3,
+      "created_at": "2026-12-10T08:35:50.725881"
+    },
+    {
+      "facility_id": 10,
+      "name": "Recycled Aggregate requirement 04",
+      "category": "recycled_aggregate",
+      "quantity": 275.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "construction products",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 2500.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 4,
+      "created_at": "2026-12-10T08:35:50.725881"
+    },
+    {
+      "facility_id": 11,
+      "name": "Steel Slag requirement 05",
+      "category": "steel_slag",
+      "quantity": 300.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "construction products",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 2600.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 5,
+      "created_at": "2026-12-10T08:35:50.725882"
+    },
+    {
+      "facility_id": 12,
+      "name": "Fly Ash requirement 06",
+      "category": "fly_ash",
+      "quantity": 325.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "construction products",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 2700.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 6,
+      "created_at": "2026-12-10T08:35:50.725882"
+    },
+    {
+      "facility_id": 7,
+      "name": "Biomass Fuel requirement 07",
+      "category": "biomass_fuel",
+      "quantity": 350.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "biomass energy",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 2800.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 7,
+      "created_at": "2026-12-10T08:35:50.725883"
+    },
+    {
+      "facility_id": 8,
+      "name": "Rice Husk requirement 08",
+      "category": "rice_husk",
+      "quantity": 375.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "biomass energy",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 2900.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 8,
+      "created_at": "2026-12-10T08:35:50.725884"
+    },
+    {
+      "facility_id": 9,
+      "name": "Bagasse requirement 09",
+      "category": "bagasse",
+      "quantity": 400.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "biomass energy",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 3000.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 9,
+      "created_at": "2026-12-10T08:35:50.725884"
+    },
+    {
+      "facility_id": 10,
+      "name": "Coconut Shell requirement 10",
+      "category": "coconut_shell",
+      "quantity": 425.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "biomass energy",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 3100.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 10,
+      "created_at": "2026-12-10T08:35:50.725885"
+    },
+    {
+      "facility_id": 11,
+      "name": "Recycled Aggregate requirement 11",
+      "category": "recycled_aggregate",
+      "quantity": 450.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "construction products",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 3200.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 11,
+      "created_at": "2026-12-10T08:35:50.725885"
+    },
+    {
+      "facility_id": 12,
+      "name": "Steel Slag requirement 12",
+      "category": "steel_slag",
+      "quantity": 475.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "construction products",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 3300.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 12,
+      "created_at": "2026-12-10T08:35:50.725886"
+    },
+    {
+      "facility_id": 7,
+      "name": "Fly Ash requirement 13",
+      "category": "fly_ash",
+      "quantity": 500.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "construction products",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 3400.0,
+        "max_cost": 5000.0,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 13,
+      "created_at": "2026-12-10T08:35:50.725886"
+    },
+    {
+      "facility_id": 8,
+      "name": "Biomass Fuel requirement 14",
+      "category": "biomass_fuel",
+      "quantity": 525.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "biomass energy",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 3500.0,
+        "max_cost": 40,
+        "max_distance": 200.0,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 14,
+      "created_at": "2026-12-10T08:35:50.725887"
+    },
+    {
+      "facility_id": 9,
+      "name": "Rice Husk requirement 15",
+      "category": "rice_husk",
+      "quantity": 550.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-31",
+      "details": {
+        "application": "biomass energy",
+        "requirements": {
+          "moisture": {
+            "max": 15
+          }
+        },
+        "alternatives": [],
+        "virgin_cost": 3600.0,
+        "max_cost": 5000.0,
+        "max_distance": 1,
+        "substitution_ratio": 1.0,
+        "synthetic": true,
+        "verification_required": true,
+        "priority": 1
+      },
+      "archived": false,
+      "id": 15,
+      "created_at": "2026-12-10T08:35:50.725888"
+    }
+  ],
+  "hubs": [
+    {
+      "facility_id": 13,
+      "name": "Aathi Biomass Hub",
+      "input_category": "bagasse",
+      "output_category": "biomass_fuel",
+      "capacity": 400.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "yield_ratio": 0.8,
+      "cost": 300.0,
+      "emissions": 25.0,
+      "details": {
+        "synthetic": true,
+        "output_properties": {
+          "moisture": 5,
+          "purity": 98
+        },
+        "capability": "screened transformation",
+        "available": true,
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-31",
+        "validation": "Simulated yield and properties; engineering validation required"
+      },
+      "archived": false,
+      "id": 1,
+      "created_at": "2026-12-10T08:35:50.728785"
+    },
+    {
+      "facility_id": 14,
+      "name": "Pudhumai Aggregate Hub",
+      "input_category": "concrete_debris",
+      "output_category": "recycled_aggregate",
+      "capacity": 400.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "yield_ratio": 0.85,
+      "cost": 250.0,
+      "emissions": 25.0,
+      "details": {
+        "synthetic": true,
+        "output_properties": {
+          "moisture": 5,
+          "purity": 98
+        },
+        "capability": "screened transformation",
+        "available": true,
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-31",
+        "validation": "Simulated yield and properties; engineering validation required"
+      },
+      "archived": false,
+      "id": 2,
+      "created_at": "2026-12-10T08:35:50.728786"
+    },
+    {
+      "facility_id": 15,
+      "name": "Vaanam Slag Hub",
+      "input_category": "steel_slag",
+      "output_category": "recycled_aggregate",
+      "capacity": 400.0,
+      "reserved": 0.0,
+      "completed": 0.0,
+      "yield_ratio": 0.9,
+      "cost": 400.0,
+      "emissions": 25.0,
+      "details": {
+        "synthetic": true,
+        "output_properties": {
+          "moisture": 5,
+          "purity": 98
+        },
+        "capability": "screened transformation",
+        "available": true,
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-31",
+        "validation": "Simulated yield and properties; engineering validation required"
+      },
+      "archived": false,
+      "id": 3,
+      "created_at": "2026-12-10T08:35:50.728787"
+    }
+  ]
+}

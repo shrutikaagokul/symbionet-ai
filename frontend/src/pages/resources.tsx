@@ -1,0 +1,68 @@
+import React, { useState, useEffect, createContext, useContext, useRef } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Routes, Route, NavLink, Navigate, useNavigate, Link, useLocation } from 'react-router-dom';
+import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ReactFlow, Background, Controls, MiniMap, MarkerType } from '@xyflow/react';
+import '@xyflow/react/dist/style.css';
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line, Legend } from 'recharts';
+import { LayoutDashboard, Factory, Package, FlaskConical, GitBranch, Network, Truck, ChartNoAxesCombined, Leaf, ArrowRightLeft, ShieldCheck, FileDown, Settings, HelpCircle, Bell, Menu, LogOut, ArrowUpRight, ArrowRight, Plus, Search, Play, Check, ChevronRight, MapPin, ArrowDownToLine, Workflow } from 'lucide-react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import { api, post, num, money, resourcePayload } from '../api';
+import { translations } from '../i18n';
+import { type Row, qc, Context, useApp, useData } from '../context';
+import { Logo, Notice, Loading, QueryView, Title, Badge, Metric, Table, JsonDetails, Modal } from '../components/ui';
+const kindTitles: Row = { organisations: 'Organisations', facilities: 'Facilities', materials: 'Material inventory', demands: 'Resource demands', hubs: 'Transformation hubs' };
+export function Resources({ kind }: {
+    kind: string;
+}) { const [search, setSearch] = useState(''), [page, setPage] = useState(0), [edit, setEdit] = useState<Row | null>(null), [view, setView] = useState<Row | null>(null), [error, setError] = useState(''), { user, t } = useApp(); const q = useData(`/resources/${kind}?limit=20&offset=${page * 20}&q=${encodeURIComponent(search)}`); const canCreate = user.role === 'admin' || kind === 'facilities' || (kind === 'materials' && ['generator', 'processor'].includes(user.role)) || (kind === 'demands' && ['consumer', 'processor'].includes(user.role)) || (kind === 'hubs' && user.role === 'processor'); async function archive(r: Row) { try {
+    await api(`/resources/${kind}/${r.id}`, { method: 'DELETE' });
+    await qc.invalidateQueries();
+    setView(null);
+}
+catch (e) {
+    setError((e as Error).message);
+} } return <><Title title={t(kindTitles[kind])} subtitle={kind === 'hubs' ? 'Capacity, yield and transformation pathways are part of the allocation model.' : 'Live network directory · quantities are tonnes within the registered availability period.'} action={canCreate && <button className="primary" onClick={() => setEdit({})}><Plus size={17}/> Add {kind === 'facilities' ? 'facility' : kind === 'demands' ? 'demand' : kind === 'materials' ? 'material' : kind === 'hubs' ? 'hub' : 'organisation'}</button>}/>{error && <Notice error>{error}</Notice>}<section className="panel"><div className="toolbar"><div className="search"><Search size={17}/><input aria-label="Search records" placeholder="Search the network…" value={search} onChange={e => { setSearch(e.target.value); setPage(0); }}/></div>{kind === 'materials' && <label className="file-label">Import CSV<input type="file" accept=".csv" onChange={async (e) => { if (!e.target.files?.[0])
+    return; const f = new FormData(); f.append('file', e.target.files[0]); try {
+    const result = await api('/materials/import', { method: 'POST', body: f });
+    setError('');
+    await qc.invalidateQueries();
+    alert(`Imported ${result.imported} materials`);
+}
+catch (e) {
+    setError((e as Error).message);
+} }}/></label>}</div><QueryView query={q}>{d => <><Table rows={d.items} columns={[{ label: 'Name', render: r => <button className="text-button row-title" onClick={() => setView(r)}>{r.name}</button> }, { label: 'Category / sector', render: r => (r.category || r.sector || r.input_category || r.details.city || 'Facility').replaceAll('_', ' ') }, { label: 'Availability', render: r => r.quantity != null ? <><strong>{num(r.quantity - r.reserved - r.completed)} t</strong><small className="block">{r.details.frequency || 'one-time'} · {r.start_date} — {r.end_date}</small></> : r.capacity ? `${num(r.capacity - r.reserved - r.completed)} t input capacity` : r.roles?.join(', ') || 'Registered facility' }, { label: 'Status', render: r => <Badge value={r.details.verification_status || (r.details.synthetic ? 'synthetic_demo' : 'unverified')}/> }, { label: 'Manage', render: r => <button className="secondary" onClick={() => setEdit(r)}>Edit</button> }]}/><div className="pagination"><span>{d.total} records</span><button disabled={page === 0} onClick={() => setPage(page - 1)}>Previous</button><span>Page {page + 1}</span><button disabled={(page + 1) * 20 >= d.total} onClick={() => setPage(page + 1)}>Next</button></div></>}</QueryView></section>{edit && <ResourceForm kind={kind} record={edit} close={() => setEdit(null)}/>} {view && <Modal title={view.name} close={() => setView(null)}><div className="detail-grid">{Object.entries(view).filter(([k]) => !['id', 'name', 'details'].includes(k)).map(([k, v]) => <div key={k}><small>{k.replaceAll('_', ' ')}</small><strong>{String(v)}</strong></div>)}</div><h3>Material evidence and specifications</h3><JsonDetails value={view.details}/><Notice>All synthetic properties and processing yields require independent engineering validation.</Notice><button className="danger" onClick={() => archive(view)}>Archive record</button></Modal>}</>; }
+export function ResourceForm({ kind, record, close }: {
+    kind: string;
+    record: Row;
+    close: () => void;
+}) {
+    const { user, t } = useApp(), facilities = useData('/resources/facilities?mine=true'), orgs = useData('/resources/organisations?mine=true'), kb = useData('/knowledge'), [error, setError] = useState(''), [busy, setBusy] = useState(false);
+    const draft = kind === 'materials' ? JSON.parse(sessionStorage.getItem('materialDraft') || '{}') : {};
+    const d = record.details || {};
+    const defaults = { name: '', synthetic: true, facility_id: '', organisation_id: user.organisation_id, quantity: 100, unit: 'tonnes', category: 'rice_husk', sector: 'Agriculture', role: 'generator', start_date: '2026-12-01', end_date: '2026-12-31', frequency: 'one-time', description: '', moisture: '', silica: '', purity: '', price: '', disposal_cost: 0, contamination: 'unknown', verification_status: 'unverified', physical_form: 'solid', storage: '', processing_status: 'unprocessed', restrictions: '', application: '', virgin_cost: 2000, max_cost: 5000, max_distance: 200, priority: 1, latitude: 13.0, longitude: 80.0, city: '', address: '', operating_status: 'active', input_category: 'bagasse', output_category: 'biomass_fuel', capacity: 100, yield_ratio: .8, cost: 300, emissions: 25, capability: '', ...draft, ...record, ...d, ...d.properties, ...Object.fromEntries(['moisture','silica','purity'].flatMap(k=>[['min_'+k,d.requirements?.[k]?.min??''],['max_'+k,d.requirements?.[k]?.max??''],['out_'+k,d.output_properties?.[k]??'']])), alternatives: (d.alternatives || []).join(', ') };
+    const { register, handleSubmit } = useForm<Row>({ defaultValues: defaults });
+    const field = (name: string, label: string, type = 'text', opts: Row = {}) => <label key={name}>{label}<input type={type} {...register(name)} required={['name', 'quantity', 'start_date', 'end_date', 'latitude', 'longitude'].includes(name)} step={type === 'number' ? 'any' : undefined} {...opts}/></label>;
+    const select = (name: string, label: string, options: {
+        value: string | number;
+        label: string;
+    }[]) => <label key={name}>{label}<select aria-label={label} required {...register(name)}>{options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>;
+    const catOptions = (kb.data?.materials || []).map((x: Row) => ({ value: x.category, label: x.name }));
+    async function save(values: Row) { setBusy(true); try {
+        const payload = resourcePayload(kind, values, { ...record, details: { ...draft.details, ...record.details } });
+        await api(`/resources/${kind}${record.id ? '/' + record.id : ''}`, { method: record.id ? 'PUT' : 'POST', body: JSON.stringify(payload) });
+        sessionStorage.removeItem('materialDraft');
+        await qc.invalidateQueries();
+        close();
+    }
+    catch (e) {
+        setError((e as Error).message);
+    }
+    finally {
+        setBusy(false);
+    } }
+    return <Modal title={`${record.id ? 'Edit' : 'Register'} ${kindTitles[kind].toLowerCase()}`} close={close}><form onSubmit={handleSubmit(save)}><div className="form-grid">{field('name', 'Name')}{kind === 'organisations' ? <>{select('sector', 'Sector', ['Agriculture', 'Construction', 'Manufacturing'].map(x => ({ value: x, label: x })))}{select('role', 'Industrial role', ['generator', 'consumer', 'processor'].map(x => ({ value: x, label: x })))}{field('industry_type', 'Industry type')}{field('contact', 'Contact information')}</> : kind === 'facilities' ? <>{select('organisation_id', 'Organisation', (orgs.data?.items || []).map((x: Row) => ({ value: x.id, label: x.name })))}{field('latitude', 'Latitude', 'number', { min: -90, max: 90 })}{field('longitude', 'Longitude', 'number', { min: -180, max: 180 })}{field('city', 'City')}{field('address', 'Address')}{select('operating_status', 'Operating status', ['active', 'inactive'].map(x => ({ value: x, label: x })))}</> : <>{select('facility_id', 'Source facility', [{ value: '', label: 'Select a facility' }, ...(facilities.data?.items || []).map((x: Row) => ({ value: x.id, label: x.name }))])}{kind === 'hubs' ? <>{select('input_category', 'Accepted input', catOptions)}{select('output_category', 'Produced output', catOptions)}{field('capacity', 'Input capacity (t)', 'number', { min: .001 })}{field('yield_ratio', 'Output yield (0–1)', 'number', { min: .001, max: 1 })}{field('cost', 'Processing cost (₹/input t)', 'number', { min: 0 })}{field('emissions', 'Processing emissions (kg CO₂e/input t)', 'number', { min: 0 })}{field('capability', 'Processing capability')}{['moisture','silica','purity'].map(k=>field('out_'+k,'Output '+k+' (%) - blank if unknown','number',{min:0,max:100}))}</> : <>{select('category', 'Material category', catOptions)}{field('quantity', 'Quantity', 'number', { min: .001 })}{select('unit', 'Quantity unit', [{ value: 'tonnes', label: 'Tonnes' }, { value: 'kg', label: 'Kilograms' }])}{field('start_date', 'Available / required from', 'date')}{field('end_date', 'Available / required until', 'date')}{kind === 'materials' ? <>{select('frequency', 'Inventory frequency', [{ value: 'one-time', label: 'One-time inventory' }, { value: 'monthly', label: 'Monthly (one explicit calendar month)' }])}{field('price', 'Price (₹/t)', 'number', { min: 0 })}{field('disposal_cost', 'Avoided disposal cost (₹/t)', 'number', { min: 0 })}{field('moisture', 'Moisture (%) — blank if unknown', 'number', { min: 0, max: 100 })}{field('silica', 'Silica (%) — blank if unknown', 'number', { min: 0, max: 100 })}{field('purity', 'Purity (%) — blank if unknown', 'number', { min: 0, max: 100 })}{select('contamination', 'Contamination status', [{ value: 'unknown', label: 'Unknown — needs review' }, { value: 'none', label: 'Declared none' }, { value: 'tested-clear', label: 'Tested clear (evidence required)' }, { value: 'contaminated', label: 'Contaminated — blocked' }])}{user.role === 'admin' && select('verification_status', 'Simulated evidence status', [{ value: 'unverified', label: 'Unverified' }, { value: 'simulated_reviewed', label: 'Reviewed in simulation (not certification)' }])}{field('physical_form', 'Physical form')}{field('processing_status', 'Processing status')}{field('storage', 'Storage requirements')}{field('restrictions', 'Restrictions')}<label className="full">Description<textarea rows={3} {...register('description')}/></label></> : <>{field('application', 'Intended application', 'text', { required: true, list:'known-applications' })}<datalist id="known-applications">{Object.keys(kb.data?.applications||{}).map(a=><option key={a} value={a}/>)}</datalist><p className="note full">Listed uses are demonstration rules, not safety approvals. Unlisted uses require expert review and cannot enter allocation automatically.</p>{field('alternatives', 'Accepted alternative category codes (comma separated)')}{['moisture','silica','purity'].flatMap(k=>[field('min_'+k,'Minimum '+k+' (%)','number',{min:0,max:100}),field('max_'+k,'Maximum '+k+' (%)','number',{min:0,max:100})])}{field('max_cost', 'Maximum delivered cost (₹/t)', 'number', { min: 0 })}{field('max_distance', 'Maximum distance (km)', 'number', { min: 0 })}{field('virgin_cost', 'Virgin baseline cost (₹/t)', 'number', { min: 0 })}{field('required_processing', 'Required processing capability')}{field('priority', 'Priority', 'number', { min: 1, max: 5 })}</>}</>}</>}</div>{user.role === 'admin' && ['materials', 'demands', 'hubs'].includes(kind) && <label className="check"><input type="checkbox" {...register('synthetic')}/>Explicit synthetic demonstration record (allows simulated planning only)</label>}<p className="note">Unknown properties remain unknown. New participant records require review before simulated optimization. Monthly quantities are limited to one calendar month.</p>{error && <Notice error>{error}</Notice>}<div className="form-actions"><button type="button" onClick={close}>{t('Cancel')}</button><button className="primary" disabled={busy}>{busy ? 'Saving…' : t('Save')}</button></div></form></Modal>;
+}

@@ -1,0 +1,15 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+SQLAlchemy==2.0.40
+alembic==1.15.2
+pydantic==2.11.4
+python-multipart==0.0.20
+ortools==9.12.4544
+networkx==3.4.2
+scikit-learn==1.6.1
+pypdf==5.4.0
+pymupdf==1.25.5
+reportlab==4.4.0
+pytest==8.3.5
+httpx==0.28.1
+psycopg[binary]==3.2.9

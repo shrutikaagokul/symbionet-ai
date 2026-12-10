@@ -1,0 +1,178 @@
+[
+  {
+    "category": "rice_husk",
+    "name": "Rice husk",
+    "synonyms": [
+      "rice hull",
+      "paddy husk"
+    ],
+    "sector": "Agriculture",
+    "applications": [
+      "biomass energy",
+      "bio-based products"
+    ],
+    "pathways": [
+      "biomass_fuel"
+    ],
+    "checks": [
+      "Moisture analysis",
+      "Contaminant screen",
+      "Application engineering review"
+    ],
+    "provenance": "Project proposal conceptual applications; all screening thresholds and transformation capabilities are synthetic demonstration rules.",
+    "review_status": "Unverified; expert review required",
+    "limitations": "No safety certification. Suitability depends on batch-specific testing and intended use."
+  },
+  {
+    "category": "bagasse",
+    "name": "Sugarcane bagasse",
+    "synonyms": [
+      "cane fibre",
+      "sugar residue"
+    ],
+    "sector": "Agriculture",
+    "applications": [
+      "biomass energy",
+      "fibre products"
+    ],
+    "pathways": [
+      "biomass_fuel"
+    ],
+    "checks": [
+      "Moisture analysis",
+      "Storage assessment",
+      "Contaminant screen"
+    ],
+    "provenance": "Project proposal conceptual applications; all screening thresholds and transformation capabilities are synthetic demonstration rules.",
+    "review_status": "Unverified; expert review required",
+    "limitations": "No safety certification. Suitability depends on batch-specific testing and intended use."
+  },
+  {
+    "category": "coconut_shell",
+    "name": "Coconut shells",
+    "synonyms": [
+      "coconut shell"
+    ],
+    "sector": "Agriculture",
+    "applications": [
+      "biomass energy",
+      "bio-based products"
+    ],
+    "pathways": [
+      "biomass_fuel"
+    ],
+    "checks": [
+      "Moisture analysis",
+      "Contaminant screen"
+    ],
+    "provenance": "Project proposal conceptual applications; all screening thresholds and transformation capabilities are synthetic demonstration rules.",
+    "review_status": "Unverified; expert review required",
+    "limitations": "No safety certification. Suitability depends on batch-specific testing and intended use."
+  },
+  {
+    "category": "concrete_debris",
+    "name": "Concrete debris",
+    "synonyms": [
+      "concrete rubble",
+      "demolition waste"
+    ],
+    "sector": "Construction",
+    "applications": [
+      "recycled construction materials"
+    ],
+    "pathways": [
+      "recycled_aggregate"
+    ],
+    "checks": [
+      "Source separation",
+      "Contaminant screen",
+      "Aggregate testing"
+    ],
+    "provenance": "Project proposal conceptual applications; all screening thresholds and transformation capabilities are synthetic demonstration rules.",
+    "review_status": "Unverified; expert review required",
+    "limitations": "No safety certification. Suitability depends on batch-specific testing and intended use."
+  },
+  {
+    "category": "recycled_aggregate",
+    "name": "Recycled aggregate",
+    "synonyms": [
+      "secondary aggregate"
+    ],
+    "sector": "Construction",
+    "applications": [
+      "construction products"
+    ],
+    "pathways": [],
+    "checks": [
+      "Grading assessment",
+      "Strength testing",
+      "Contaminant screen"
+    ],
+    "provenance": "Project proposal conceptual applications; all screening thresholds and transformation capabilities are synthetic demonstration rules.",
+    "review_status": "Unverified; expert review required",
+    "limitations": "No safety certification. Suitability depends on batch-specific testing and intended use."
+  },
+  {
+    "category": "steel_slag",
+    "name": "Steel slag",
+    "synonyms": [
+      "steelmaking slag"
+    ],
+    "sector": "Manufacturing",
+    "applications": [
+      "construction products"
+    ],
+    "pathways": [
+      "recycled_aggregate"
+    ],
+    "checks": [
+      "Composition analysis",
+      "Stability testing",
+      "Leachability review"
+    ],
+    "provenance": "Project proposal conceptual applications; all screening thresholds and transformation capabilities are synthetic demonstration rules.",
+    "review_status": "Unverified; expert review required",
+    "limitations": "No safety certification. Suitability depends on batch-specific testing and intended use."
+  },
+  {
+    "category": "fly_ash",
+    "name": "Fly ash",
+    "synonyms": [
+      "coal ash"
+    ],
+    "sector": "Manufacturing",
+    "applications": [
+      "cementitious materials"
+    ],
+    "pathways": [],
+    "checks": [
+      "Composition analysis",
+      "Application-specific quality testing",
+      "Leachability review"
+    ],
+    "provenance": "Project proposal conceptual applications; all screening thresholds and transformation capabilities are synthetic demonstration rules.",
+    "review_status": "Unverified; expert review required",
+    "limitations": "No safety certification. Suitability depends on batch-specific testing and intended use."
+  },
+  {
+    "category": "biomass_fuel",
+    "name": "Processed biomass",
+    "synonyms": [
+      "biomass briquette",
+      "biomass fuel"
+    ],
+    "sector": "Agriculture",
+    "applications": [
+      "biomass energy"
+    ],
+    "pathways": [],
+    "checks": [
+      "Fuel characterization",
+      "Moisture analysis",
+      "Permitted end-use review"
+    ],
+    "provenance": "Project proposal conceptual applications; all screening thresholds and transformation capabilities are synthetic demonstration rules.",
+    "review_status": "Unverified; expert review required",
+    "limitations": "No safety certification. Suitability depends on batch-specific testing and intended use."
+  }
+]

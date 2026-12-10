@@ -1,0 +1,5 @@
+10 December 2026 (IST)
+output/pdf/symbionet-progress-report.pdf
+6 A4 pages generated with ReportLab and rendered with PyMuPDF (Poppler unavailable).
+All six pages visually inspected: readable text, consistent margins and headers, intact screenshots, no overlaps or clipped prose.
+Source captures: baseline-comparison, knowledge-graph, controlled-benchmark, forecast-planning.

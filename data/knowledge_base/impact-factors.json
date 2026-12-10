@@ -1,0 +1,10 @@
+{
+  "disposal": 20.0,
+  "virgin": 150.0,
+  "transport": 0.09,
+  "source": "ILLUSTRATIVE-DEMO-001",
+  "unit": "kg CO2e per tonne (transport: per tonne-km)",
+  "geography": "Synthetic Tamil Nadu cluster",
+  "review_status": "Unverified illustrative assumptions",
+  "baseline": "Separate avoided disposal (input less residues) and virgin production; transport and processing incremental."
+}

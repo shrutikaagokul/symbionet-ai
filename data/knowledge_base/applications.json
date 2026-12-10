@@ -1,0 +1,74 @@
+{
+  "provenance": "DEMO-APPLICATION-001: conceptual uses from project proposal; categories and 20% moisture ceiling are unverified demonstration rules, requiring engineering review.",
+  "rules": {
+    "biomass energy": {
+      "categories": [
+        "rice_husk",
+        "bagasse",
+        "coconut_shell",
+        "biomass_fuel"
+      ],
+      "requirements": {
+        "moisture": {
+          "max": 20
+        }
+      },
+      "aliases": [
+        "biomass fuel",
+        "bioenergy",
+        "biomass energy generation"
+      ]
+    },
+    "bio-based products": {
+      "categories": [
+        "rice_husk",
+        "bagasse",
+        "coconut_shell"
+      ],
+      "requirements": {},
+      "aliases": [
+        "biobased products"
+      ]
+    },
+    "fibre products": {
+      "categories": [
+        "bagasse"
+      ],
+      "requirements": {},
+      "aliases": [
+        "fiber products",
+        "fibre panels",
+        "fiber panels"
+      ]
+    },
+    "construction products": {
+      "categories": [
+        "recycled_aggregate",
+        "steel_slag",
+        "fly_ash"
+      ],
+      "requirements": {},
+      "aliases": [
+        "construction materials"
+      ]
+    },
+    "cementitious materials": {
+      "categories": [
+        "fly_ash"
+      ],
+      "requirements": {},
+      "aliases": [
+        "cementitious products"
+      ]
+    },
+    "recycled construction materials": {
+      "categories": [
+        "recycled_aggregate"
+      ],
+      "requirements": {},
+      "aliases": [
+        "secondary aggregates"
+      ]
+    }
+  }
+}

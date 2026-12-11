@@ -1,20 +1,8 @@
-import React, { useState, useEffect, createContext, useContext, useRef } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, NavLink, Navigate, useNavigate, Link, useLocation } from 'react-router-dom';
-import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { ReactFlow, Background, Controls, MiniMap, MarkerType } from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line, Legend } from 'recharts';
-import { LayoutDashboard, Factory, Package, FlaskConical, GitBranch, Network, Truck, ChartNoAxesCombined, Leaf, ArrowRightLeft, ShieldCheck, FileDown, Settings, HelpCircle, Bell, Menu, LogOut, ArrowUpRight, ArrowRight, Plus, Search, Play, Check, ChevronRight, MapPin, ArrowDownToLine, Workflow } from 'lucide-react';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import { api, post, num, money, resourcePayload } from '../api';
-import { translations } from '../i18n';
-import { type Row, qc, Context, useApp, useData } from '../context';
-import { Logo, Notice, Loading, QueryView, Title, Badge, Metric, Table, JsonDetails, Modal } from '../components/ui';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { api, post, num } from '../api';
+import { type Row, qc, useApp, useData } from '../context';
+import { Notice, QueryView, Title, Badge, Table, JsonDetails, Modal } from '../components/ui';
 export function Exchanges() { const q = useData('/exchanges'), [selected, setSelected] = useState<Row | null>(null), [comment, setComment] = useState(''), [error, setError] = useState(''), { user, t } = useApp(); const allowed: Row = { requested: ['counterparty_accepted', 'rejected', 'cancelled'], counterparty_accepted: ['technical_review', 'cancelled'], technical_review: ['approved', 'information_requested', 'rejected', 'cancelled'], information_requested: ['technical_review', 'cancelled'], approved: ['in_progress', 'cancelled'], in_progress: ['completed', 'cancelled'] }; async function change(status: string) { try {
     await post(`/exchanges/${selected!.id}/transition`, { status, comment });
     await qc.invalidateQueries();

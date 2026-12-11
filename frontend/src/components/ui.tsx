@@ -1,19 +1,7 @@
-import React, { useState, useEffect, createContext, useContext, useRef } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, NavLink, Navigate, useNavigate, Link, useLocation } from 'react-router-dom';
-import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { ReactFlow, Background, Controls, MiniMap, MarkerType } from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line, Legend } from 'recharts';
-import { LayoutDashboard, Factory, Package, FlaskConical, GitBranch, Network, Truck, ChartNoAxesCombined, Leaf, ArrowRightLeft, ShieldCheck, FileDown, Settings, HelpCircle, Bell, Menu, LogOut, ArrowUpRight, ArrowRight, Plus, Search, Play, Check, ChevronRight, MapPin, ArrowDownToLine, Workflow } from 'lucide-react';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import { api, post, num, money, resourcePayload } from '../api';
-import { translations } from '../i18n';
-import { type Row, qc, Context, useApp, useData } from '../context';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Info, Search, X } from 'lucide-react';
+import { type Row } from '../context';
+
 export function Logo() { return <span className="brand"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><path d="M30 8A14 14 0 1 0 33 29M10 32A14 14 0 1 0 7 11" fill="none" stroke="currentColor" strokeWidth="3"/><circle cx="30" cy="8" r="4" fill="#cfad70"/><circle cx="10" cy="32" r="4" fill="#79c3a5"/><path d="M13 20h14m-7-7v14" stroke="currentColor" strokeWidth="2"/></svg><span>SymbioNet <b>AI</b><small>INDUSTRIAL SYMBIOSIS</small></span></span>; }
 export function Notice({ children, error = false }: {
     children: React.ReactNode;
@@ -181,8 +169,388 @@ export function JsonDetails({ value, label = 'Technical details (raw JSON)', def
         </details>
     );
 }
+
 export function Modal({ title, close, children }: {
     title: string;
     close: () => void;
     children: React.ReactNode;
 }) { const ref = useRef<HTMLDialogElement>(null); useEffect(() => { ref.current?.showModal(); }, []); return <dialog ref={ref} onCancel={e => { e.preventDefault(); close(); }}><div className="modal-head"><h2>{title}</h2><button aria-label="Close dialog" onClick={close}>×</button></div>{children}</dialog>; }
+
+/* ==========================================================================
+   Stage 2B Reusable Component Foundation
+   ========================================================================== */
+
+export interface SearchInputProps {
+    value: string;
+    onChange: (value: string) => void;
+    placeholder?: string;
+    ariaLabel?: string;
+    disabled?: boolean;
+    className?: string;
+    id?: string;
+}
+
+export function SearchInput({
+    value,
+    onChange,
+    placeholder = 'Search…',
+    ariaLabel = 'Search records',
+    disabled = false,
+    className = '',
+    id,
+}: SearchInputProps) {
+    return (
+        <div className={`search${className ? ' ' + className : ''}`}>
+            <Search size={16} aria-hidden="true" />
+            <input
+                id={id}
+                type="search"
+                aria-label={ariaLabel}
+                placeholder={placeholder}
+                value={value}
+                disabled={disabled}
+                onChange={e => onChange(e.target.value)}
+                onKeyDown={e => {
+                    if (e.key === 'Escape' && value) {
+                        e.stopPropagation();
+                        onChange('');
+                    }
+                }}
+            />
+            {value && !disabled && (
+                <button
+                    type="button"
+                    className="icon-button search-clear"
+                    aria-label="Clear search"
+                    onClick={() => onChange('')}
+                >
+                    <X size={14} aria-hidden="true" />
+                </button>
+            )}
+        </div>
+    );
+}
+
+export interface FilterBarProps {
+    title?: React.ReactNode;
+    children?: React.ReactNode;
+    actions?: React.ReactNode;
+    className?: string;
+}
+
+export function FilterBar({ title, children, actions, className = '' }: FilterBarProps) {
+    return (
+        <div className={`toolbar filter-bar${className ? ' ' + className : ''}`}>
+            <div className="filter-bar-group">
+                {title}
+                {children}
+            </div>
+            {actions && <div className="filter-bar-actions">{actions}</div>}
+        </div>
+    );
+}
+
+export interface PaginationProps {
+    page: number;
+    total: number;
+    pageSize?: number;
+    onPageChange: (nextPage: number) => void;
+    itemLabel?: string;
+    disabled?: boolean;
+}
+
+export function Pagination({
+    page,
+    total,
+    pageSize = 20,
+    onPageChange,
+    itemLabel = 'records',
+    disabled = false,
+}: PaginationProps) {
+    const safePageSize = Math.max(1, pageSize);
+    const totalPages = Math.max(1, Math.ceil(total / safePageSize));
+    const currentPage = Math.min(Math.max(0, page), totalPages - 1);
+    const canPrev = !disabled && currentPage > 0;
+    const canNext = !disabled && currentPage + 1 < totalPages;
+
+    return (
+        <nav className="pagination" aria-label="Pagination">
+            <span>{total} {itemLabel}</span>
+            <button
+                type="button"
+                className="secondary"
+                disabled={!canPrev}
+                onClick={() => onPageChange(currentPage - 1)}
+                aria-label="Previous page"
+            >
+                <ChevronLeft size={15} aria-hidden="true" />
+                Previous
+            </button>
+            <span aria-current="page">Page {currentPage + 1} of {totalPages}</span>
+            <button
+                type="button"
+                className="secondary"
+                disabled={!canNext}
+                onClick={() => onPageChange(currentPage + 1)}
+                aria-label="Next page"
+            >
+                Next
+                <ChevronRight size={15} aria-hidden="true" />
+            </button>
+        </nav>
+    );
+}
+
+export interface ConfirmDialogProps {
+    open: boolean;
+    title: string;
+    description?: React.ReactNode;
+    confirmLabel?: string;
+    cancelLabel?: string;
+    tone?: 'default' | 'danger';
+    busy?: boolean;
+    onConfirm: () => void | Promise<void>;
+    onCancel: () => void;
+}
+
+export function ConfirmDialog({
+    open,
+    title,
+    description,
+    confirmLabel = 'Confirm',
+    cancelLabel = 'Cancel',
+    tone = 'default',
+    busy = false,
+    onConfirm,
+    onCancel,
+}: ConfirmDialogProps) {
+    const ref = useRef<HTMLDialogElement>(null);
+    const titleId = useId();
+    const descId = useId();
+
+    useEffect(() => {
+        const dialog = ref.current;
+        if (!dialog) return;
+        if (open && !dialog.open) dialog.showModal();
+        else if (!open && dialog.open) dialog.close();
+    }, [open]);
+
+    if (!open) return null;
+
+    return (
+        <dialog
+            ref={ref}
+            className="confirm-dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            aria-describedby={description ? descId : undefined}
+            onCancel={e => {
+                e.preventDefault();
+                if (!busy) onCancel();
+            }}
+        >
+            <div className="modal-head">
+                <h2 id={titleId}>{title}</h2>
+                <button type="button" aria-label="Close dialog" disabled={busy} onClick={onCancel}>×</button>
+            </div>
+            {description && <div id={descId} className="confirm-body">{description}</div>}
+            <div className="form-actions confirm-actions">
+                <button type="button" className="secondary" disabled={busy} onClick={onCancel}>
+                    {cancelLabel}
+                </button>
+                <button
+                    type="button"
+                    className={tone === 'danger' ? 'secondary danger' : 'primary'}
+                    disabled={busy}
+                    onClick={onConfirm}
+                >
+                    {busy ? 'Working…' : confirmLabel}
+                </button>
+            </div>
+        </dialog>
+    );
+}
+
+export interface TooltipInfoProps {
+    text: string;
+    label?: string;
+    id?: string;
+}
+
+export function TooltipInfo({
+    text,
+    label = 'More information',
+    id,
+}: TooltipInfoProps) {
+    const generatedId = useId();
+    const tooltipId = id || generatedId;
+    const [open, setOpen] = useState(false);
+    const wrapRef = useRef<HTMLSpanElement>(null);
+
+    useEffect(() => {
+        if (!open) return;
+        function handlePointerDown(event: MouseEvent) {
+            if (wrapRef.current && !wrapRef.current.contains(event.target as Node)) {
+                setOpen(false);
+            }
+        }
+        document.addEventListener('mousedown', handlePointerDown);
+        return () => document.removeEventListener('mousedown', handlePointerDown);
+    }, [open]);
+
+    return (
+        <span
+            ref={wrapRef}
+            className="tooltip-wrap"
+            onMouseEnter={() => setOpen(true)}
+            onMouseLeave={() => setOpen(false)}
+        >
+            <button
+                type="button"
+                className="icon-button tooltip-trigger"
+                aria-label={label}
+                aria-expanded={open}
+                aria-describedby={open ? tooltipId : undefined}
+                onClick={() => setOpen(prev => !prev)}
+                onFocus={() => setOpen(true)}
+                onBlur={e => {
+                    if (!wrapRef.current?.contains(e.relatedTarget as Node)) setOpen(false);
+                }}
+                onKeyDown={e => {
+                    if (e.key === 'Escape') {
+                        e.stopPropagation();
+                        setOpen(false);
+                    }
+                }}
+            >
+                <Info size={14} aria-hidden="true" />
+            </button>
+            {open && (
+                <span id={tooltipId} role="tooltip" className="tooltip-bubble">
+                    {text}
+                </span>
+            )}
+        </span>
+    );
+}
+
+export interface SkeletonProps {
+    width?: string | number;
+    height?: string | number;
+    variant?: 'text' | 'heading' | 'card' | 'row';
+    className?: string;
+}
+
+export function Skeleton({
+    width,
+    height,
+    variant = 'text',
+    className = '',
+}: SkeletonProps) {
+    const style: React.CSSProperties = {};
+    if (width !== undefined) style.width = width;
+    if (height !== undefined) style.height = height;
+    return <span aria-hidden="true" className={`skeleton skeleton-${variant}${className ? ' ' + className : ''}`} style={style} />;
+}
+
+export interface SkeletonGroupProps {
+    variant?: 'table' | 'cards' | 'page';
+    count?: number;
+    label?: string;
+}
+
+export function SkeletonGroup({
+    variant = 'table',
+    count = 4,
+    label = 'Loading content…',
+}: SkeletonGroupProps) {
+    const items = Array.from({ length: Math.max(1, count) });
+    return (
+        <div role="status" aria-busy="true" aria-label={label} className={`skeleton-group skeleton-group-${variant}`}>
+            {variant === 'cards' && (
+                <div className="metrics">
+                    {items.map((_, i) => (
+                        <div key={i} className="metric skeleton-box">
+                            <Skeleton width="48%" variant="text" />
+                            <Skeleton width="65%" height={30} variant="heading" />
+                            <Skeleton width="72%" variant="text" />
+                        </div>
+                    ))}
+                </div>
+            )}
+            {variant === 'table' && (
+                <div className="skeleton-table">
+                    {items.map((_, i) => (
+                        <Skeleton key={i} width="100%" variant="row" />
+                    ))}
+                </div>
+            )}
+            {variant === 'page' && (
+                <div className="skeleton-page">
+                    <Skeleton width="38%" height={28} variant="heading" />
+                    <Skeleton width="64%" variant="text" />
+                    <div className="metrics">
+                        {Array.from({ length: 4 }).map((_, i) => (
+                            <div key={i} className="metric skeleton-box">
+                                <Skeleton width="50%" variant="text" />
+                                <Skeleton width="60%" height={28} variant="heading" />
+                            </div>
+                        ))}
+                    </div>
+                    <div className="panel">
+                        {items.map((_, i) => (
+                            <Skeleton key={i} width="100%" variant="row" />
+                        ))}
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export interface ChartCardProps {
+    title: string;
+    description?: string;
+    actions?: React.ReactNode;
+    loading?: boolean;
+    error?: string | null;
+    empty?: boolean;
+    emptyText?: string;
+    children?: React.ReactNode;
+    className?: string;
+}
+
+export function ChartCard({
+    title,
+    description,
+    actions,
+    loading = false,
+    error = null,
+    empty = false,
+    emptyText = 'No chart data available for this selection.',
+    children,
+    className = '',
+}: ChartCardProps) {
+    return (
+        <section className={`panel chart-card${className ? ' ' + className : ''}`}>
+            <div className="section-head chart-card-head">
+                <div>
+                    <h2>{title}</h2>
+                    {description && <p className="muted chart-card-desc">{description}</p>}
+                </div>
+                {actions && <div className="chart-card-actions">{actions}</div>}
+            </div>
+            <div className="chart-card-body">
+                {loading ? (
+                    <SkeletonGroup variant="table" count={3} label={`Loading ${title}`} />
+                ) : error ? (
+                    <Notice error>{error}</Notice>
+                ) : empty ? (
+                    <div className="empty">{emptyText}</div>
+                ) : (
+                    children
+                )}
+            </div>
+        </section>
+    );
+}

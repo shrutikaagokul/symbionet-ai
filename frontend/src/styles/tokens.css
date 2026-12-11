@@ -1,0 +1,139 @@
+/* ==========================================================================
+   SymbioNet AI — Design System Tokens (Stage 3.1 Refinement)
+   Identity: Premium Enterprise Industrial Intelligence
+   ========================================================================== */
+
+:root {
+  /* Core Foundations */
+  --sn-ink: #211D32;              /* Deep Midnight */
+  --sn-ink-elevated: #2D2846;     /* Elevated Midnight */
+  --sn-ink-soft: #37305F;         /* Deep Violet */
+  --sn-ink-border: #413B66;       /* Hairline on dark surfaces */
+
+  --sn-violet-deep: #37305F;      /* Deep Violet */
+  --sn-violet-muted: #65518C;     /* Muted Violet */
+  --sn-indigo: #4B4D87;           /* Indigo */
+  --sn-teal-deep: #245D66;        /* Industrial Teal */
+  --sn-teal: #245D66;             /* Primary link & circularity accent */
+  --sn-teal-hover: #1B474E;
+  --sn-teal-soft-accent: #428F8B; /* Soft Teal */
+  --sn-teal-soft: #E7F2F1;
+  --sn-teal-border: #B7D4D1;
+
+  --sn-porcelain: #F1F4F8;        /* Cool light blue-grey main application canvas */
+  --sn-canvas: #F1F4F8;
+  --sn-alabaster: #FFFFFF;        /* Clean white cards, panels, subheader & modals */
+  --sn-surface: #FFFFFF;
+  --sn-linen: #E8EDF4;            /* Cool recessed surfaces & table headers */
+  --sn-surface-recessed: #E8EDF4;
+  --sn-stone: #D5DCE6;            /* Cool slate hairlines & borders */
+  --sn-stone-subtle: #E6ECF4;     /* Subtle row dividers */
+  --sn-stone-hover: #BAC6D8;      /* Hover border emphasis */
+  --sn-row-hover: #F6F8FB;        /* Subtle table row hover */
+
+  --sn-copper: #C16B3C;           /* Burnt Copper */
+  --sn-copper-hover: #A8572C;
+  --sn-copper-soft: #F7EAE2;
+  --sn-copper-border: #E4C2AE;
+
+  /* Translucent Tints & Layered Surfaces */
+  --sn-glass-dark: rgba(55, 48, 95, 0.44);
+  --sn-glass-dark-border: rgba(245, 241, 236, 0.16);
+  --sn-tint-indigo: rgba(75, 77, 135, 0.09);
+  --sn-tint-teal: rgba(36, 93, 102, 0.09);
+  --sn-tint-violet: rgba(101, 81, 140, 0.08);
+
+  /* Layered Gradient Language */
+  --sn-grad-topbar: linear-gradient(90deg, #211D32 0%, #2D274C 54%, #213B47 100%);
+  --sn-grad-hero:
+    radial-gradient(circle at 82% 20%, rgba(66, 143, 139, 0.24), transparent 46%),
+    radial-gradient(circle at 18% 88%, rgba(193, 107, 60, 0.18), transparent 42%),
+    linear-gradient(135deg, #211D32 0%, #37305F 42%, #4B4D87 74%, #245D66 100%);
+  --sn-grad-cta: linear-gradient(135deg, #211D32 0%, #37305F 62%, #4B4D87 100%);
+  --sn-grad-cta-hover: linear-gradient(135deg, #2D2846 0%, #4B4D87 58%, #245D66 100%);
+  --sn-grad-accent-line: linear-gradient(90deg, #C16B3C 0%, #65518C 55%, #245D66 100%);
+  --sn-grad-ambient:
+    radial-gradient(circle at 88% 12%, rgba(75, 77, 135, 0.08), transparent 46%),
+    radial-gradient(circle at 10% 88%, rgba(36, 93, 102, 0.07), transparent 42%),
+    var(--sn-alabaster);
+
+  /* Text Hierarchy */
+  --sn-text: #211D32;
+  --sn-text-secondary: #3B3E54;
+  --sn-text-muted: #586075;
+  --sn-text-on-dark: #F4F6FA;
+  --sn-text-on-dark-muted: #C4CBD9;
+
+  /* Semantic Statuses */
+  --sn-success: #1E5A54;
+  --sn-success-bg: #E7F2F0;
+  --sn-success-border: #B8D5D0;
+
+  --sn-warning: #8E5614;
+  --sn-warning-bg: #FBF2E4;
+  --sn-warning-border: #E6CFA9;
+
+  --sn-error: #A6382E;
+  --sn-error-bg: #FCECEB;
+  --sn-error-border: #E8C1BD;
+
+  --sn-info: #39487A;
+  --sn-info-bg: #ECEEF7;
+  --sn-info-border: #C3C9E4;
+
+  /* Data Visualization Palette */
+  --sn-viz-1: #211D32;            /* Midnight Ink */
+  --sn-viz-2: #C16B3C;            /* Burnt Copper */
+  --sn-viz-3: #245D66;            /* Industrial Teal */
+  --sn-viz-4: #4B4D87;            /* Indigo */
+  --sn-viz-5: #65518C;            /* Muted Violet */
+
+  /* Typography */
+  --sn-font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sn-font-display: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sn-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  --sn-text-xs: 12.5px;
+  --sn-text-sm: 14px;
+  --sn-text-base: 15.5px;
+  --sn-text-md: 17px;
+  --sn-text-lg: 24px;
+  --sn-text-xl: 26px;
+  --sn-text-2xl: clamp(28px, 2.7vw, 40px);       /* ~39px at 1440px */
+  --sn-text-kpi: clamp(28px, 2.65vw, 40px);      /* ~38px at 1440px */
+  --sn-text-hero: clamp(32px, 3.3vw, 50px);      /* ~48px at 1440px */
+
+  /* Spacing Scale */
+  --sn-space-1: 4px;
+  --sn-space-2: 8px;
+  --sn-space-3: 12px;
+  --sn-space-4: 16px;
+  --sn-space-5: 20px;
+  --sn-space-6: 24px;
+  --sn-space-8: 32px;
+  --sn-space-9: 36px;
+  --sn-space-12: 48px;
+
+  /* Radii */
+  --sn-radius-sm: 4px;
+  --sn-radius-md: 6px;
+  --sn-radius-lg: 8px;
+  --sn-radius-xl: 12px;
+  --sn-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --sn-shadow-sm: 0 1px 3px rgba(33, 29, 50, 0.05), 0 1px 2px rgba(33, 29, 50, 0.04);
+  --sn-shadow-md: 0 8px 24px rgba(33, 29, 50, 0.09);
+  --sn-shadow-lg: 0 18px 44px rgba(33, 29, 50, 0.16);
+  --sn-shadow-modal: 0 28px 76px rgba(33, 29, 50, 0.30);
+
+  /* Motion & Focus */
+  --sn-transition: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sn-focus-ring: 3px solid var(--sn-copper);
+
+  /* Legacy Variable Aliases */
+  --green: var(--sn-ink);
+  --emerald: var(--sn-teal);
+  --border: var(--sn-stone);
+  --muted: var(--sn-text-muted);
+}

@@ -1,20 +1,13 @@
-import React, { useState, useEffect, createContext, useContext, useRef } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, NavLink, Navigate, useNavigate, Link, useLocation } from 'react-router-dom';
-import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ReactFlow, Background, Controls, MiniMap, MarkerType } from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line, Legend } from 'recharts';
-import { LayoutDashboard, Factory, Package, FlaskConical, GitBranch, Network, Truck, ChartNoAxesCombined, Leaf, ArrowRightLeft, ShieldCheck, FileDown, Settings, HelpCircle, Bell, Menu, LogOut, ArrowUpRight, ArrowRight, Plus, Search, Play, Check, ChevronRight, MapPin, ArrowDownToLine, Workflow } from 'lucide-react';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import { api, post, num, money, resourcePayload } from '../api';
+import { ArrowRight } from 'lucide-react';
+import { post } from '../api';
 import { translations } from '../i18n';
-import { type Row, qc, Context, useApp, useData } from '../context';
-import { Logo, Notice, Loading, QueryView, Title, Badge, Metric, Table, JsonDetails, Modal } from '../components/ui';
+import { type Row, qc } from '../context';
+import { Logo, Notice, Badge } from '../components/ui';
 export function Auth() {
     const [authLang, setAuthLang] = useState(localStorage.getItem('language') || 'en');
     const tr = (s: string) => authLang === 'ta' ? (translations[s] || s) : s;

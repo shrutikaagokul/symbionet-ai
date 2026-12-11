@@ -1,20 +1,9 @@
-import React, { useState, useEffect, createContext, useContext, useRef } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, NavLink, Navigate, useNavigate, Link, useLocation } from 'react-router-dom';
-import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { ReactFlow, Background, Controls, MiniMap, MarkerType } from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line, Legend } from 'recharts';
-import { LayoutDashboard, Factory, Package, FlaskConical, GitBranch, Network, Truck, ChartNoAxesCombined, Leaf, ArrowRightLeft, ShieldCheck, FileDown, Settings, HelpCircle, Bell, Menu, LogOut, ArrowUpRight, ArrowRight, Plus, Search, Play, Check, ChevronRight, MapPin, ArrowDownToLine, Workflow } from 'lucide-react';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import { api, post, num, money, resourcePayload } from '../api';
-import { translations } from '../i18n';
-import { type Row, qc, Context, useApp, useData } from '../context';
-import { Logo, Notice, Loading, QueryView, Title, Badge, Metric, Table, JsonDetails, Modal } from '../components/ui';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { FlaskConical, ArrowRight } from 'lucide-react';
+import { api, post, num } from '../api';
+import { type Row } from '../context';
+import { Notice, Title, Badge, Table } from '../components/ui';
 export function Intelligence() { const [text, setText] = useState('Rice husk from a rice mill. Available quantity: 500 tonnes. Moisture content: 8%. Silica: 65%. All values are synthetic demonstration inputs.'), [result, setResult] = useState<Row | null>(null), [error, setError] = useState(''), [busy, setBusy] = useState(false); const navigate = useNavigate(); async function analyze() { setBusy(true); setError(''); try {
     setResult(await post('/intelligence/profile', { text }));
 }

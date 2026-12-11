@@ -1,20 +1,8 @@
-import React, { useState, useEffect, createContext, useContext, useRef } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, NavLink, Navigate, useNavigate, Link, useLocation } from 'react-router-dom';
-import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { ReactFlow, Background, Controls, MiniMap, MarkerType } from '@xyflow/react';
-import '@xyflow/react/dist/style.css';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line, Legend } from 'recharts';
-import { LayoutDashboard, Factory, Package, FlaskConical, GitBranch, Network, Truck, ChartNoAxesCombined, Leaf, ArrowRightLeft, ShieldCheck, FileDown, Settings, HelpCircle, Bell, Menu, LogOut, ArrowUpRight, ArrowRight, Plus, Search, Play, Check, ChevronRight, MapPin, ArrowDownToLine, Workflow } from 'lucide-react';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import { api, post, num, money, resourcePayload } from '../api';
-import { translations } from '../i18n';
-import { type Row, qc, Context, useApp, useData } from '../context';
-import { Logo, Notice, Loading, QueryView, Title, Badge, Metric, Table, JsonDetails, Modal } from '../components/ui';
+import { useState } from 'react';
+import { ShieldCheck, FileDown, ArrowUpRight, ArrowDownToLine } from 'lucide-react';
+import { post } from '../api';
+import { type Row, qc, useData } from '../context';
+import { Notice, QueryView, Title, Badge, Table } from '../components/ui';
 export function Verification() { const q = useData('/knowledge'); return <><Title title="Evidence before endorsement." subtitle="Material-specific review checklists and visible gaps in verification."/><QueryView query={q}>{d => <><Notice>{d.regulatory_note}</Notice><div className="card-grid">{d.materials.map((m: Row) => <section className="panel" key={m.category}><ShieldCheck size={24}/><h2>{m.name}</h2><Badge value="expert_review_required"/><ul>{m.checks.map((c: string) => <li key={c}>{c}</li>)}</ul><p className="note">{m.limitations}</p><details><summary>Evidence provenance and potential applications</summary><p>{m.provenance}</p><p>{m.applications.join(', ')}</p></details></section>)}</div></>}</QueryView></>; }
 export function Reports() { return <><Title title="Share the evidence, with its context." subtitle="Exports use current database records and saved calculations. All outputs are marked as simulated."/><section className="panel"><div className="report-grid">{[['materials', 'Material inventory'], ['demands', 'Resource demands'], ['matching', 'Matching recommendations'], ['allocations', 'Latest allocation plan'], ['comparison', 'Scenario comparison'], ['impact', 'Completed environmental impact'], ['economic', 'Projected economic results'], ['exchanges', 'Exchange history']].map(([key, label]) => <a key={key} href={'/api/v1/reports/' + key}><FileDown size={24}/><strong>{label}</strong><span>Download CSV <ArrowDownToLine size={15}/></span></a>)}</div><p className="note">Allocation, comparison and economic exports require a saved optimization run. Inventory and demand exports respect organisation ownership. Methodology is included in the help centre.</p><button className="secondary" onClick={() => window.print()}>Print this workspace / save as PDF</button></section></>; }
 export function Admin() { const q = useData('/admin'), [error, setError] = useState(''); return <><Title title="Workspace administration." subtitle="Manage account access and inspect the recorded audit trail."/>{error && <Notice error>{error}</Notice>}<QueryView query={q}>{d => <><section className="panel"><h2>Users and access</h2><Table rows={d.users} columns={[{ label: 'Account', render: r => r.email }, { label: 'Role', render: r => r.role }, { label: 'Organisation', render: r => '#' + r.organisation_id }, { label: 'Access', render: r => <button onClick={async () => { try {

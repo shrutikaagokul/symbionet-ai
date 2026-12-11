@@ -24,3 +24,70 @@ export function resourcePayload(kind:string,values:Record<string,any>,previous:R
  const details=kind==='materials'?{...d,description:values.description,properties:props,price:values.price===''||values.price==null?null:+values.price,disposal_cost:+values.disposal_cost,frequency:values.frequency,contamination:values.contamination,physical_form:values.physical_form,storage:values.storage,processing_status:values.processing_status,restrictions:values.restrictions,verification_status:values.verification_status||d.verification_status||'unverified'}:{...d,application:values.application,alternatives:(values.alternatives||'').split(',').map((s:string)=>s.trim()).filter(Boolean),requirements,virgin_cost:+values.virgin_cost,max_cost:values.max_cost===''||values.max_cost==null?null:+values.max_cost,max_distance:values.max_distance===''||values.max_distance==null?null:+values.max_distance,required_processing:values.required_processing||undefined,priority:+values.priority,verification_required:true};
  return {name:values.name,facility_id:+values.facility_id,category:values.category,quantity:+values.quantity,unit:values.unit,start_date:values.start_date,end_date:values.end_date,details};
 }
+
+export function escapeCsvCell(value:unknown):string {
+  if(value===null||value===undefined)return '';
+  const raw=typeof value==='object'?JSON.stringify(value):String(value);
+  const safe=/^[=+\-@\t\r]/.test(raw)?"'"+raw:raw;
+  if(/[",\n\r]/.test(safe))return `"${safe.replaceAll('"','""')}"`;
+  return safe;
+}
+
+export function buildCsv(rows:Record<string,unknown>[],columns?:string[]):string {
+  const headers=columns&&columns.length?columns:Array.from(new Set(rows.flatMap(row=>Object.keys(row))));
+  if(!headers.length)return '';
+  const headerLine=headers.map(h=>escapeCsvCell(h)).join(',');
+  const dataLines=rows.map(row=>headers.map(h=>escapeCsvCell(row[h])).join(','));
+  return [headerLine,...dataLines].join('\r\n');
+}
+
+export function parseCsvFilename(header:string|null,fallback='symbionet-export.csv'):string {
+  if(!header)return fallback;
+  const utf8Match=/filename\*\s*=\s*UTF-8''([^;]+)/i.exec(header);
+  const plainMatch=/filename\s*=\s*"([^"]+)"|filename\s*=\s*([^;]+)/i.exec(header);
+  const raw=utf8Match?.[1]?decodeURIComponent(utf8Match[1]):(plainMatch?.[1]||plainMatch?.[2]||'').trim();
+  const base=raw.split(/[/\\]/).pop()?.trim();
+  if(!base)return fallback;
+  return base.toLowerCase().endsWith('.csv')?base:base+'.csv';
+}
+
+export interface DownloadCsvOptions {
+  filename?:string;
+  columns?:string[];
+  headers?:HeadersInit;
+}
+
+function triggerBlobDownload(blob:Blob,filename:string) {
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=filename;
+  link.style.display='none';
+  document.body.appendChild(link);
+  try {
+    link.click();
+  } finally {
+    document.body.removeChild(link);
+    setTimeout(()=>URL.revokeObjectURL(url),0);
+  }
+}
+
+export async function downloadCsv(source:string|Record<string,unknown>[],options:DownloadCsvOptions={}):Promise<string> {
+  const fallback=options.filename||'symbionet-export.csv';
+  if(Array.isArray(source)) {
+    const csv=buildCsv(source,options.columns);
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    triggerBlobDownload(blob,fallback);
+    return fallback;
+  }
+  const target=source.startsWith('/api/')||/^https?:\/\//i.test(source)?source:'/api/v1'+(source.startsWith('/')?source:'/'+source);
+  const response=await fetch(target,{credentials:'include',headers:options.headers});
+  if(!response.ok) {
+    const err=await response.json().catch(()=>({detail:`Export failed (${response.status})`}));
+    throw new Error(typeof err.detail==='string'?err.detail:JSON.stringify(err.detail));
+  }
+  const resolvedName=parseCsvFilename(response.headers.get('content-disposition'),fallback);
+  const blob=await response.blob();
+  triggerBlobDownload(blob,resolvedName);
+  return resolvedName;
+}

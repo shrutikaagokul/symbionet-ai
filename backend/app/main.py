@@ -221,11 +221,16 @@ def transition(ident:int,data:Transition,db=Depends(get_db),user=Depends(current
     e=db.get(Exchange,ident)
     if not e: raise HTTPException(404,'Exchange not found')
     return change_exchange(db,user,e,data.status,data.comment)
+def _is_valid_dashboard_run(run):
+    inputs=run.inputs if isinstance(run.inputs,dict) else {}
+    result=run.result if isinstance(run.result,dict) else {}
+    allocations=(result.get('optimized') or {}).get('allocations') or []
+    return bool(inputs.get('supplies')) and bool(inputs.get('demands')) and bool(allocations) and result.get('status') in ('OPTIMAL','FEASIBLE')
 @app.get(P+'/dashboard')
 def dashboard(db=Depends(get_db),user=Depends(current_user)):
     s,d,h,f,e=network(db)
     exchanges=list(db.scalars(select(Exchange)))
-    latest=db.scalar(select(OptimizationRun).where(OptimizationRun.user_id==user.id).order_by(OptimizationRun.id.desc()))
+    latest=next((r for r in db.scalars(select(OptimizationRun).where(OptimizationRun.user_id==user.id).order_by(OptimizationRun.id.desc())) if _is_valid_dashboard_run(r)),None)
     return {'participants':db.scalar(select(func.count()).select_from(Organisation).where(Organisation.archived==False)),'supply_tonnes':sum(available(x) for x in s),'demand_tonnes':sum(available(x) for x in d),'candidates':sum(x['eligible'] for x in e),'pending_reviews':sum(x.status=='technical_review' for x in exchanges),'active_exchanges':sum(x.status not in ['completed','cancelled','rejected'] for x in exchanges),'completed_tonnes':sum(x.output_quantity for x in exchanges if x.status=='completed'),'latest':latest.result if latest else None,'distribution':[{'category':cat,'supply':sum(available(x) for x in s if x.category==cat),'demand':sum(available(x) for x in d if x.category==cat)} for cat in sorted({x.category for x in s+d})],'opportunities':[x for x in e if x['eligible']][:5],'activity':[serialize(a) for a in db.scalars(select(Audit).where(Audit.user_id==user.id).order_by(Audit.id.desc()).limit(10))]}
 @app.get(P+'/impact')
 def impact(db=Depends(get_db),user=Depends(current_user)):

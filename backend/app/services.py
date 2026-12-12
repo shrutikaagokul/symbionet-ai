@@ -13,8 +13,12 @@ def network(db,settings=None):
     return s,d,h,f,candidates(s,d,h,f,settings)
 def run_scenario(db,config,user):
     s,d,h,f,e=network(db,config)
-    if config.get('supply_ids') is not None: s=[x for x in s if x.id in config['supply_ids']]
-    if config.get('demand_ids') is not None: d=[x for x in d if x.id in config['demand_ids']]
+    if config.get('supply_ids') is not None:
+        s=[x for x in s if x.id in config['supply_ids']]
+        if not s: raise HTTPException(422,'At least one active supply is required to run optimization')
+    if config.get('demand_ids') is not None:
+        d=[x for x in d if x.id in config['demand_ids']]
+        if not d: raise HTTPException(422,'At least one active demand is required to run optimization')
     planning=None
     if config.get('forecast_category'):
         category=config['forecast_category']; month=config['forecast_month']
@@ -33,6 +37,8 @@ def run_scenario(db,config,user):
                   'warning':'Forecast planning only. Synthetic ecosystem totals cap the selected category; other categories retain registered limits. Only records overlapping the chosen month participate. Inventory, dates and reservations remain unchanged; this run cannot approve an exchange.'}
     sm={x.id:available(x)*config.get('supply_scale',1) for x in s}; dm={x.id:available(x)*config.get('demand_scale',1) for x in d}; hm={x.id:max(0,x.capacity-x.reserved-x.completed) for x in h}
     e=[x for x in e if x['material_id'] in sm and x['demand_id'] in dm and (x['hub_id'] is None or x['hub_id'] in hm)]
+    if not planning and (sum(sm.values())<=1e-8 or sum(dm.values())<=1e-8 or not any(x['eligible'] for x in e)):
+        raise HTTPException(422,'Optimization requires active supplies, demands, and at least one eligible pathway')
     result=solve(sm,dm,hm,e,config,planning)
     if planning:
         result['planning']=planning

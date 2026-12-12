@@ -56,3 +56,31 @@ def test_planning_respects_month_and_does_not_create_future_inventory(admin):
 def test_planning_rejects_missing_or_invalid_forecasts(admin,config):
     assert admin.post(P+'/optimization',json=config).status_code==422
     assert admin.get(P+'/optimization').json()==[]
+
+def test_dashboard_skips_empty_forecast_run_and_preserves_valid_latest(admin):
+    # Empty forecast run alone leaves dashboard latest as None rather than 0-allocation estimates.
+    empty_run=admin.post(P+'/optimization',json={'forecast_category':'rice_husk','forecast_month':'2027-01'}).json()
+    assert empty_run['optimized']['allocations']==[]
+    assert admin.get(P+'/dashboard').json()['latest'] is None
+
+    # Valid run followed by another empty 2027-01 run preserves the valid run on Dashboard while saving both.
+    valid_run=admin.post(P+'/optimization',json={'forecast_category':'rice_husk','forecast_month':'2026-12'}).json()
+    assert valid_run['optimized']['delivered_tonnes']>0
+    empty_after=admin.post(P+'/optimization',json={'forecast_category':'rice_husk','forecast_month':'2027-01'}).json()
+    assert empty_after['run_id']>valid_run['run_id']
+    dash=admin.get(P+'/dashboard').json()
+    assert dash['latest'] is not None
+    assert dash['latest']['optimized']['delivered_tonnes']==pytest.approx(valid_run['optimized']['delivered_tonnes'])
+    assert dash['latest']['planning']['month']=='2026-12'
+
+@pytest.mark.parametrize('config',[
+    {'supply_ids':[]},
+    {'demand_ids':[]},
+    {'supply_ids':[999999]},
+    {'demand_ids':[999999]},
+    {'supply_ids':[19],'demand_ids':[1]},
+])
+def test_optimization_rejects_invalid_empty_or_ineligible_scenarios(admin,config):
+    # Material 19 in seed is contaminated/hazardous, so supply_ids=[19] has zero eligible pathways.
+    assert admin.post(P+'/optimization',json=config).status_code==422
+    assert admin.get(P+'/optimization').json()==[]
